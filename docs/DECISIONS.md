@@ -95,3 +95,10 @@ Chaque décision issue du Model Engineering est numérotée, datée, justifiée 
 - **Verdict** : **contradictions, conflits et bugs recherchés et NON trouvés** dans le périmètre v2.0. Docs ↔ code alignés (matrice §14, statuts §20, anti double comptage, RiskGuard prioritaire, validation humaine).
 - **Findings non-bloquants documentés** : F1 actions personnelles ouvertes (token Supabase P0, tailles Welltrade D-002) ; F2 `FRED_API_KEY` à poser sur le VPS ; F3 biais FIE limité aux métaux (extension instrument-par-instrument = lot futur) ; F4 FIE/MSIE dépendants du pont VPS (erreurs honnêtes prévues) ; F5 Phase 7 en observation ≥ 2 semaines avant activation ; F6 monolithe index.html (basse, inchangé).
 - **Décision** : aucune action de code requise. Prochaine étape = observation Phase 7, puis décision d'activation opérationnelle par l'utilisateur.
+
+## D-012 — CDC v2.1 : avenant MCSE (5 échelles 0-100) + écosystème de données
+
+- **Date** : 26/12/2026
+- **Constat** : proposition externe (ChatGPT) de Market Confidence & Scoring Engine + écosystème API. Confrontation au code réel : SCS existe déjà en partie (`smc-decide-v2.confidenceOf` 0-100), MSS existe (`smc-sentiment.classify`), DCS partiel (smc-confluence), DQS partiel (statuts INSUFFICIENT_DATA + cache stale-aware backend). Manquent : MCS (score marché + direction), DQS chiffré, DCS 0-100, table de seuils SCS.
+- **Décision** : adoption de l'avenant `docs/SMC_TRADER_PRO_CDC_v2.1_MCSE.md` — 5 échelles distinctes non fusionnées, alimentation Confluence/Decision Center en affichage uniquement, RiskGuard intouchable, aucun score interprété comme probabilité avant calibration sur `smc_decisions_v2` (≥ 2 semaines d'observation). Sources : 4 déjà intégrées (FRED, ECB, CFTC, calendrier), BLS vague 1, EIA/World Bank/GDELT/Finnhub vague 2 ; **Xoomar et FXMacroData non retenus en l'état** (provenance à auditer) ; AAII inchangé (pas d'API) ; Alpha Vantage non retenu (quotas, redondance MT5/Deriv).
+- **Phasage** : lot 1 DQS+MCS, lot 2 DCS 0-100 + table SCS, lot 3 sources vague 2 — lots additifs, suite de tests existante doit rester verte.
