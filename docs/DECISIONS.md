@@ -87,3 +87,11 @@ Chaque décision issue du Model Engineering est numérotée, datée, justifiée 
 ---
 
 *Suivi : audit complet 26/12 tranché (D-007) — cycle Model Engineering Phases 4-7 clos, actions d'audit appliquées.*
+
+## D-011 — Re-audit complet post-cycle v2.0 : cycle sain, aucune activation
+
+- **Date** : 26/12/2026
+- **Constat** (`smc-trader/docs/AUDIT-COMPLET-2026-12-26-v2.md`, PR smc-trader #127 fusionnée, main @ bc2df82) : 16 contrôles exécutés — 392 tests JS + 129 backend verts, SW v28 cohérent, 5 endpoints alignés, 0 doublon, clé FRED absente du dépôt, câblage CLI confirmé (defaults `make_handler` servent `/api/fundamental` et `/api/sentiment` sans paramètre), site en ligne vérifié (v28 servi, modules v2.0 HTTP 200).
+- **Verdict** : **contradictions, conflits et bugs recherchés et NON trouvés** dans le périmètre v2.0. Docs ↔ code alignés (matrice §14, statuts §20, anti double comptage, RiskGuard prioritaire, validation humaine).
+- **Findings non-bloquants documentés** : F1 actions personnelles ouvertes (token Supabase P0, tailles Welltrade D-002) ; F2 `FRED_API_KEY` à poser sur le VPS ; F3 biais FIE limité aux métaux (extension instrument-par-instrument = lot futur) ; F4 FIE/MSIE dépendants du pont VPS (erreurs honnêtes prévues) ; F5 Phase 7 en observation ≥ 2 semaines avant activation ; F6 monolithe index.html (basse, inchangé).
+- **Décision** : aucune action de code requise. Prochaine étape = observation Phase 7, puis décision d'activation opérationnelle par l'utilisateur.
