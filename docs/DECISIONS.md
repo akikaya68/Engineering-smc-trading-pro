@@ -69,6 +69,13 @@ Chaque décision issue du Model Engineering est numérotée, datée, justifiée 
 - **Phase 1 (audit architectural, lecture seule) livrée** : `smc-trader/docs/AUDIT-ARCHI-v2.0-PHASE1.md` — moteur SMC et RiskGuard complets et à conserver tels quels ; FIE/MSIE/confluence/statuts absents ; `smc-news.py` comme patron d'ingestion ; **`api_bot.py` inexistant dans le dépôt** [À VÉRIFIER côté VPS] ; réutilisation sans modification des règles validées (wrapper de statuts autour de SMC_DECIDE).
 - **Prochaine étape** : Phase 2 (conception : sources, modèles de données, contrats API) **après validation du rapport Phase 1 par l'utilisateur** — aucune modification de code avant.
 
+## D-009 — Conception v2.0 : sources du premier lot et architecture des contrats
+
+- **Date** : 2026-12-26
+- **Constat** (dossier de conception Phase 2, `docs/SMC_TRADER_PRO_CONCEPTION_v2.0.md`) : quotas vérifiés par recherche web — FRED ~120 req/min (clé gratuite), BLS v2 500 req/jour (clé gratuite), CFTC COT hebdomadaire sans clé, ECB sans clé ; **AAII sans API officielle** → pilier `INSUFFICIENT_DATA` en v2.0.0 (directive 4).
+- **Décision proposée (attend validation Phase 3)** : premier lot = FRED + BLS + ECB + CFTC + calendrier existant (une seule clé utilisateur à obtenir : FRED) ; FRED `VIXCLS` préféré au CSV CBOE ; GDELT/NLP et EIA/BEA/World Bank/Finnhub reportés ; aucun module existant modifié — wrapper de statuts autour de `SMC_DECIDE`, extensions additives de `server.py` ; Phase 7 en **mode observation** ≥ 2 semaines avant toute activation.
+- **Implémentation** : aucune — Phase 2 documentaire ; développement en Phases 4-7 après validation utilisateur.
+
 ---
 
 *Suivi : audit complet 26/12 tranché (D-007) — cycle Model Engineering Phases 4-7 clos, actions d'audit appliquées.*
