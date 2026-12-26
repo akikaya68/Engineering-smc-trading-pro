@@ -50,6 +50,18 @@ Chaque décision issue du Model Engineering est numérotée, datée, justifiée 
 - **Décision** : aucune incompatibilité — le sélecteur actuel (USD/EUR/GBP) est dans le périmètre ; l'éventuel élargissement au 8 (au lieu des 24 de SMC_FX) est documenté mais non retenu (panneau calculateur retiré de la navigation). Le gate I-2 rend le point sans objet pour le calcul automatique.
 - **Implémentation** : test de périmètre `tests/phase6-decisions.test.js` (I-3)
 
+## D-007 — Audit complet 26/12 : actions retenues (M1, M3, M4, CI)
+
+- **Date** : 2026-12-26
+- **Constat** (audit complet 26/12, `smc-trader/docs/AUDIT-COMPLET-2026-12-26.md`) : 2 modules morts (M1, 665 lignes jamais chargées) ; double notification Telegram général/cascade possible (M3) ; RiskGuard exécuté après l'audit Agnes → quota gaspillé sur signaux refusables (M4) ; pas de CI (M5.3).
+- **Décision** (arbitrage utilisateur, « vas-y ») :
+  - **M1 appliqué** : suppression de `smc-market.js`, `smc-market-ui.js` et `tests/market-cascade.test.js` (code mort + couverture verte d'un code mort). Le scan actif vit dans la cascade + le scan par lots.
+  - **M4 appliqué** : `riskPreCheck()` (RiskGuard) exécuté **avant** `blockSignal`/audit Agnes sur les 3 chemins d'envoi (journal, cascade, bouton Telegram), fail-open si module absent — l'IA n'est plus consultée pour un signal que le RiskGuard refuse.
+  - **M3 maintenu par décision** : les deux notifications sont de nature différente (signal interactif OUI/NON vs alertes d'information par style) ; la déduplication viderait les alertes cascade, conservées volontairement.
+  - **CI ajoutée** : `.github/workflows/ci.yml` (Node 22 : `node --test tests/*.test.js` ; Python 3.12 : `unittest` backend) sur push main + PR — les tests ne tournent plus uniquement en local.
+- **Implémentation** : smc-trader PR #118 (fusionnée, main @ b9d11ff) · tests `tests/audit-fixes.test.js` (5 nouveaux) · suite 366/366 JS + 105 backend · première exécution CI **verte** sur le merge. Clôture documentaire : PR #119.
+- **Reste ouvert (côté utilisateur)** : révocation du token Supabase `sbp_...` (P0) ; tailles de contrat Welltrade dans l'app (D-002).
+
 ---
 
-*Prochaine étape : Phase 7 — Verification & Validation (toutes les décisions en attente sont tranchées).*
+*Suivi : audit complet 26/12 tranché (D-007) — cycle Model Engineering Phases 4-7 clos, actions d'audit appliquées.*
