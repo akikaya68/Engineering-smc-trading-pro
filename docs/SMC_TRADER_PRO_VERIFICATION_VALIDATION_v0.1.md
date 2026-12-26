@@ -56,7 +56,7 @@ flowchart LR
 
 | # | Cas | Risque | Priorité |
 |---|---|---|---|
-| V-1 | ρ de corrélation et `decide()` non testés isolément | un refus/calcul faux silencieux | **Haute** |
+| V-1 | ρ de corrélation et `decide()` non testés isolément | un refus/calcul faux silencieux | **Haute** — ✅ **traité le 26/12** (addendum §8) |
 | V-2 | Pas de test de non-régression sur `SMC_FX.rate` hors ligne (taux 1 + avertissement) — partiellement couvert par `smc-fx.test.js` | Faible | Basse |
 | V-3 | `A-3` : mécanisme de `prompt_version` d'agnes-prompts encore **[À VÉRIFIER]** (PROMPT_VERSION testé au format, traçabilité bout-en-bout non vérifiée) | Faible | Basse |
 | V-4 | Aucun test de charge/volume du journal (> 500 trades) — l'historique Agnes est plafonné à 200, le journal ne l'est pas | Faible | Basse |
@@ -79,7 +79,8 @@ flowchart LR
 - [x] Invariants d'architecture vérifiés par grep daté (IA/ordres/fail-open/garde-fous).
 - [x] Cas non couverts et risques listés avec priorités (V-1…V-6).
 - [x] Stratégie de tests documentée (état + cible).
-- [ ] V-1 (tests corrélation/décide) et V-5/V-6 (actions utilisateur) — à traiter après la phase.
+- [x] V-1 (tests corrélation/décide) — traité le 26/12 (addendum §8).
+- [ ] V-5/V-6 (actions utilisateur : tailles de contrat Welltrade, token Supabase).
 
 ---
 
@@ -93,3 +94,16 @@ flowchart LR
 | 7 — Verification & Validation | **ce document** | 351 + 105 tests verts, invariants vérifiés, V-1…V-6 listés |
 
 **Reste à l'utilisateur** (hors code) : révoquer le token `sbp_...` Supabase (https://supabase.com/dashboard/account/tokens) ; renseigner les tailles de contrat des synthétiques Welltrade (D-002).
+
+---
+
+## 8. Addendum du 26/12/2026 — V-1 traité
+
+**Implémentation** : smc-trader PR #116 (fusionnée, main @ 3f7e38e). Tests uniquement, aucun code applicatif modifié.
+
+- `tests/smc-correlation.test.js` (10 tests) : `pearson` (±1, série constante ≈ 0 par arrondi flottant, n<2 → NaN), `prepare` (filtre + tri), `evaluate` (confirme / contredit / insuffisant / faible / neutre — séries synthétiques déterministes dont corrélation et momentum sont contrôlés par construction), `verdict` (na / indisponible / contredit prioritaire sur confirme / pass), `gateFor` (porte de backtest = verdict().pass), `refsFor` + `cfg` (config utilisateur, `[]` désactive, bornes), `exposureCheck` (doublon même instrument, conflit corrélé même sens, couverture sens opposé, référence injoignable → non vérifié sans exception).
+- `tests/smc-decide.test.js` (7 tests) : `settings` (défauts partagés, réglages du journal, bornes, overrides), chaque règle de `decide()` dans l'ordre d'application (données insuffisantes, ATTENDRE, niveaux invalides/incohérents, OB en zone opposée, confiance **inclusive** 55≥55, R/R minimum, filtre qualité, plancher broker), `decideSymbol`, pureté de la décision entre appelants.
+
+**Nouveaux résultats réels** : `node --test tests/*.test.js` → **368 tests, 368 pass, 0 fail** (351 + 17). Backend inchangé (105 OK). Couverture : **39/44 modules** référencés par les tests ; les 5 restants sont de l'UI pure couverte par les tests de boot.
+
+**Découverte au passage (confirme le piège connu)** : les comparaisons `assert.deepEqual` échouent sur les tableaux créés dans le contexte `vm` (prototypes différents) — les nouveaux tests comparent via `JSON.stringify`, conformément à la convention du dépôt.
