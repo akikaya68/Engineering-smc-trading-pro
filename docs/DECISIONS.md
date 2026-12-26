@@ -76,6 +76,14 @@ Chaque décision issue du Model Engineering est numérotée, datée, justifiée 
 - **Décision proposée (attend validation Phase 3)** : premier lot = FRED + BLS + ECB + CFTC + calendrier existant (une seule clé utilisateur à obtenir : FRED) ; FRED `VIXCLS` préféré au CSV CBOE ; GDELT/NLP et EIA/BEA/World Bank/Finnhub reportés ; aucun module existant modifié — wrapper de statuts autour de `SMC_DECIDE`, extensions additives de `server.py` ; Phase 7 en **mode observation** ≥ 2 semaines avant toute activation.
 - **Implémentation** : aucune — Phase 2 documentaire ; développement en Phases 4-7 après validation utilisateur.
 
+## D-010 — CDC v2.0 : développement complet (Phases 4-6 livrées), Phase 7 en mode observation
+
+- **Date** : 26/12/2026
+- **Livrées** (smc-trader PRs #121-#126, CI verte à chaque fusion) : socles backend `fundamental.py` (FRED+ECB) et `sentiment.py` (CFTC+VIX) ; interfaces FIE, MSIE ; Confluence multi-intelligence (matrice CDC §14 + anti double comptage VIX) ; Final Decision Engine v2 (statuts §20 en wrapper, RiskGuard prioritaire, Decision Center vue 5, journal 50 décisions + validation humaine).
+- **Vérification** : rapport de tests Phase 6 (`docs/SMC_TRADER_PRO_TESTS_v2.0.md`) — **392 tests JS + 129 backend verts**, aucune modification des règles SMC/RiskGuard/Agnes, 3 erreurs réelles trouvées et corrigées par les tests.
+- **Décision** : Phase 7 ouverte en **mode observation** (directive 11) — les nouveaux moteurs affichent, ne décident pas ; aucune exécution automatique ; durée recommandée ≥ 2 semaines avant toute activation opérationnelle (validation utilisateur requise).
+- **Reste côté utilisateur** : `FRED_API_KEY` en variable d'environnement du VPS + redémarrage du pont.
+
 ---
 
 *Suivi : audit complet 26/12 tranché (D-007) — cycle Model Engineering Phases 4-7 clos, actions d'audit appliquées.*
