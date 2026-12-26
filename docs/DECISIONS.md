@@ -62,6 +62,13 @@ Chaque décision issue du Model Engineering est numérotée, datée, justifiée 
 - **Implémentation** : smc-trader PR #118 (fusionnée, main @ b9d11ff) · tests `tests/audit-fixes.test.js` (5 nouveaux) · suite 366/366 JS + 105 backend · première exécution CI **verte** sur le merge. Clôture documentaire : PR #119.
 - **Reste ouvert (côté utilisateur)** : révocation du token Supabase `sbp_...` (P0) ; tailles de contrat Welltrade dans l'app (D-002).
 
+## D-008 — Cahier des charges v2.0 : architecture multi-intelligence (FIE / MSIE / SMC)
+
+- **Date** : 2026-12-26
+- **Décision** : adoption du **CDC v2.0** (`docs/SMC_TRADER_PRO_CDC_v2.0.md`) comme document de référence — trois moteurs indépendants (FIE fondamental, MSIE sentiment, SMC existant conservé) confrontés par un Multi-Intelligence Confluence Engine puis un Final Decision Engine (statuts APPROVED_FOR_REVIEW / WAIT_CONFIRMATION / HOLD / BLOCKED / REJECTED / INSUFFICIENT_DATA), sous la priorité absolue du RiskGuard et de la validation humaine.
+- **Phase 1 (audit architectural, lecture seule) livrée** : `smc-trader/docs/AUDIT-ARCHI-v2.0-PHASE1.md` — moteur SMC et RiskGuard complets et à conserver tels quels ; FIE/MSIE/confluence/statuts absents ; `smc-news.py` comme patron d'ingestion ; **`api_bot.py` inexistant dans le dépôt** [À VÉRIFIER côté VPS] ; réutilisation sans modification des règles validées (wrapper de statuts autour de SMC_DECIDE).
+- **Prochaine étape** : Phase 2 (conception : sources, modèles de données, contrats API) **après validation du rapport Phase 1 par l'utilisateur** — aucune modification de code avant.
+
 ---
 
 *Suivi : audit complet 26/12 tranché (D-007) — cycle Model Engineering Phases 4-7 clos, actions d'audit appliquées.*
